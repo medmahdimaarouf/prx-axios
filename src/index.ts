@@ -7,7 +7,7 @@ import { ConfiguredDriver, HttpAgentDriver, PrxDriver } from "./core";
     agent: AxiosHttpAgent,
     baseAction: AxiosAction
 })
-export class PuppeteerDriver extends ConfiguredDriver<PrxAxiosDriverConfig> implements HttpAgentDriver<AxiosHttpAgent> {
+export class AxiosDriver extends ConfiguredDriver<PrxAxiosDriverConfig> implements HttpAgentDriver<AxiosHttpAgent> {
     agent: AxiosHttpAgent;
     constructor(c: PrxAxiosDriverConfig) { super(c) }
     getAgent(): Promise<AxiosHttpAgent> {

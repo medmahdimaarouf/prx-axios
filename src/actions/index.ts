@@ -2,7 +2,7 @@ import { Action, ActionContext, ActionObservable, DataAction, IDataSchemaNode, O
 import { AxiosHttpAgent } from "../agent";
 
 export abstract class AxiosAction extends Action<AxiosHttpAgent>{ }
-export abstract class PuppeteerDataAction<D extends IDataSchemaNode> extends DataAction<AxiosHttpAgent, D>{ }
+export abstract class AxiosDataAction<D extends IDataSchemaNode> extends DataAction<AxiosHttpAgent, D>{ }
 
 @PrxAction({
     selector: 'axios-get'
