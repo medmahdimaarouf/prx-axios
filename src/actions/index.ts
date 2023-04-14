@@ -1,5 +1,8 @@
-import { Action, ActionContext, ActionObservable, DataAction, IDataSchemaNode, Option, PrxAction } from "core";
+import { Action, ActionContext, ActionObservable, DataAction, IDataSchemaNode, Option, PrxAction } from "../core";
 import { AxiosHttpAgent } from "../agent";
+import { JSDOM } from "jsdom";
+import { AxiosResponse } from "axios";
+import { AxiosActionContext } from "./context";
 
 export abstract class AxiosAction extends Action<AxiosHttpAgent>{ }
 export abstract class AxiosDataAction<D extends IDataSchemaNode> extends DataAction<AxiosHttpAgent, D>{ }
@@ -14,9 +17,12 @@ export class AxiosGetAction extends AxiosAction {
     params: Map<string, string>;
     @Option({ name: 'headers' })
     headers: Map<string, string>;
-    start(context: ActionContext<AxiosHttpAgent>): ActionObservable<ActionContext<AxiosHttpAgent>> {
+    start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.get(this.url, { params: this.params, headers: this.headers }).then(async response => {
+            context.agent.get<AxiosResponse>(this.url, { params: this.params, headers: this.headers }).then(async response => {
+                const dom = new JSDOM(response.data);
+                context.domScope = dom.window.document.body;
+                context.response = response;
                 await subscriber.next(context);
                 await subscriber.complete(context);
             }).catch(e => subscriber.error(e))
@@ -36,9 +42,12 @@ export class AxiosPostAction extends AxiosAction {
     params: Map<string, string>;
     @Option({ name: 'headers' })
     headers: Map<string, string>;
-    start(context: ActionContext<AxiosHttpAgent>): ActionObservable<ActionContext<AxiosHttpAgent>> {
+    start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.post(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+            context.agent.post<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+                const dom = new JSDOM(response.data);
+                context.domScope = dom.window.document.body;
+                context.response = response;
                 await subscriber.next(context);
                 await subscriber.complete(context);
             }).catch(e => subscriber.error(e))
@@ -59,9 +68,12 @@ export class AxiosPutAction extends AxiosAction {
     params: Map<string, string>;
     @Option({ name: 'headers' })
     headers: Map<string, string>;
-    start(context: ActionContext<AxiosHttpAgent>): ActionObservable<ActionContext<AxiosHttpAgent>> {
+    start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.put(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+            context.agent.put<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+                const dom = new JSDOM(response.data);
+                context.domScope = dom.window.document.body;
+                context.response = response;
                 await subscriber.next(context);
                 await subscriber.complete(context);
             }).catch(e => subscriber.error(e))
@@ -81,9 +93,12 @@ export class AxiosPatchAction extends AxiosAction {
     params: Map<string, string>;
     @Option({ name: 'headers' })
     headers: Map<string, string>;
-    start(context: ActionContext<AxiosHttpAgent>): ActionObservable<ActionContext<AxiosHttpAgent>> {
+    start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.patch(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+            context.agent.patch<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+                const dom = new JSDOM(response.data);
+                context.domScope = dom.window.document.body;
+                context.response = response;
                 await subscriber.next(context);
                 await subscriber.complete(context);
             }).catch(e => subscriber.error(e))
@@ -102,9 +117,12 @@ export class AxiosDeleteAction extends AxiosAction {
     params: Map<string, string>;
     @Option({ name: 'headers' })
     headers: Map<string, string>;
-    start(context: ActionContext<AxiosHttpAgent>): ActionObservable<ActionContext<AxiosHttpAgent>> {
+    start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.delete(this.url, { params: this.params, headers: this.headers }).then(async response => {
+            context.agent.delete<AxiosResponse>(this.url, { params: this.params, headers: this.headers }).then(async response => {
+                const dom = new JSDOM(response.data);
+                context.domScope = dom.window.document.body;
+                context.response = response;
                 await subscriber.next(context);
                 await subscriber.complete(context);
             }).catch(e => subscriber.error(e))
@@ -112,3 +130,4 @@ export class AxiosDeleteAction extends AxiosAction {
     }
 }
 
+export * from "./context";

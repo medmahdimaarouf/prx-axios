@@ -1,5 +1,5 @@
 import { HttpAgent } from "../core";
-import { Axios, RawAxiosRequestHeaders } from "axios";
+import { Axios, AxiosResponse, RawAxiosRequestHeaders } from "axios";
 
 export class AxiosHttpAgent extends HttpAgent {
 
@@ -9,19 +9,19 @@ export class AxiosHttpAgent extends HttpAgent {
         super()
     }
 
-    post(url: string, options?: { params: Map<string, string>; body: Object; headers: Map<string, string>; }): Promise<Response> {
+    post<AxiosResponse>(url: string, options?: { params: Map<string, string>; body: Object; headers: Map<string, string>; }): Promise<AxiosResponse> {
         return this.agent.post(url, options!.body, { params: options!.params, headers: this._parseHeaders(options!.headers) });
     }
-    get(url: string, options?: { params: Map<string, string>; headers: Map<string, string>; }): Promise<Response> {
+    get<AxiosResponse>(url: string, options?: { params: Map<string, string>; headers: Map<string, string>; }): Promise<AxiosResponse> {
         return this.agent.get(url, { params: options!.params, headers: this._parseHeaders(options!.headers) });
     }
-    put(url: string, options?: { params: Map<string, string>; body: Object; headers: Map<string, string>; }): Promise<Response> {
+    put<AxiosResponse>(url: string, options?: { params: Map<string, string>; body: Object; headers: Map<string, string>; }): Promise<AxiosResponse> {
         return this.agent.put(url, options!.body, { params: options!.params, headers: this._parseHeaders(options!.headers) });
     }
-    patch(url: string, options?: { params: Map<string, string>; body: Object; headers: Map<string, string>; }): Promise<Response> {
+    patch<AxiosResponse>(url: string, options?: { params: Map<string, string>; body: Object; headers: Map<string, string>; }): Promise<AxiosResponse> {
         return this.agent.patch(url, options!.body, { params: options!.params, headers: this._parseHeaders(options!.headers) });
     }
-    delete(url: string, options?: { params: Map<string, string>, headers: Map<string, string> }): Promise<Response> {
+    delete<AxiosResponse>(url: string, options?: { params: Map<string, string>, headers: Map<string, string> }): Promise<AxiosResponse> {
         return this.agent.delete(url, { params: options!.params, headers: this._parseHeaders(options!.headers) });
     }
 
