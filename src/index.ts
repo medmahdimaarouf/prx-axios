@@ -1,3 +1,4 @@
+import { Axios } from "axios";
 import { AxiosAction } from "./actions";
 import { AxiosHttpAgent } from "./agent";
 import { PrxAxiosDriverConfig } from "./config";
@@ -12,17 +13,18 @@ export class AxiosDriver extends ConfiguredDriver<PrxAxiosDriverConfig> implemen
     constructor(c: PrxAxiosDriverConfig) { super(c) }
     getAgent(): Promise<AxiosHttpAgent> {
         return new Promise((resolve, reject) => {
-
+            resolve(this.agent)
         })
     }
 
     loadAgent(): Promise<AxiosHttpAgent> {
         return new Promise((resolve, reject) => {
-
+            this.agent = new AxiosHttpAgent(new Axios());
+            resolve(this.agent);
         })
     }
     closeAgent(): void {
-        throw new Error("Method not implemented.");
+
     }
 }
 
