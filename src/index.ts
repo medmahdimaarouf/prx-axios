@@ -19,7 +19,7 @@ export class AxiosDriver extends ConfiguredDriver<PrxAxiosDriverConfig> implemen
 
     loadAgent(): Promise<AxiosHttpAgent> {
         return new Promise((resolve, reject) => {
-            this.agent = new AxiosHttpAgent(new Axios());
+            this.agent = new AxiosHttpAgent(new Axios(this.config || {}));
             resolve(this.agent);
         })
     }
