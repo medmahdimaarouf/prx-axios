@@ -25,7 +25,7 @@ $ npm install -g @proxtractor/cli
 ```
 @PrxPipe({
     // required for task xml selector 
-    name:"my-pipe",
+    selector:"my-pipe",
 })
 export class MyPipe extends BaseDataPipe<IDataSchemaNode>{
 
