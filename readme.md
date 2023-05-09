@@ -1,4 +1,3 @@
-
 <p align="center">
   <a href="http://proxtractor.com/" target="blank"><img src="http://proxtractor.com/img/logo-small.svg" width="120" alt="Proxtractor Logo" /></a>
 </p>
