@@ -1,11 +1,11 @@
-import { Action, ActionContext, ActionObservable, DataAction, IDataSchemaNode, Option, PrxAction } from "../core";
-import { AxiosHttpAgent } from "../agent";
-import { JSDOM } from "jsdom";
 import { AxiosResponse } from "axios";
+import { JSDOM } from "jsdom";
+import { PrxAxiosDriver } from "src/axios.driver";
+import { Action, ActionObservable, DataAction, IDataSchemaNode, Option, PrxAction } from "../core";
 import { AxiosActionContext } from "./context";
 
-export abstract class AxiosAction extends Action<AxiosHttpAgent>{ }
-export abstract class AxiosDataAction<D extends IDataSchemaNode> extends DataAction<AxiosHttpAgent, D>{ }
+export abstract class AxiosAction extends Action<PrxAxiosDriver>{ }
+export abstract class AxiosDataAction<D extends IDataSchemaNode> extends DataAction<PrxAxiosDriver, D>{ }
 
 @PrxAction({
     selector: 'axios-get'
@@ -19,7 +19,7 @@ export class AxiosGetAction extends AxiosAction {
     headers: Map<string, string>;
     start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.get<AxiosResponse>(this.url, { params: this.params, headers: this.headers }).then(async response => {
+            this.driver.agent.get<AxiosResponse>(this.url, { params: this.params, headers: this.headers }).then(async response => {
                 const dom = new JSDOM(response.data);
                 context.domScope = dom.window.document.body;
                 context.response = response;
@@ -44,7 +44,7 @@ export class AxiosPostAction extends AxiosAction {
     headers: Map<string, string>;
     start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.post<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+           this.driver.agent.post<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
                 const dom = new JSDOM(response.data);
                 context.domScope = dom.window.document.body;
                 context.response = response;
@@ -70,7 +70,7 @@ export class AxiosPutAction extends AxiosAction {
     headers: Map<string, string>;
     start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.put<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+           this.driver.agent.put<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
                 const dom = new JSDOM(response.data);
                 context.domScope = dom.window.document.body;
                 context.response = response;
@@ -95,7 +95,7 @@ export class AxiosPatchAction extends AxiosAction {
     headers: Map<string, string>;
     start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.patch<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
+           this.driver.agent.patch<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body }).then(async response => {
                 const dom = new JSDOM(response.data);
                 context.domScope = dom.window.document.body;
                 context.response = response;
@@ -119,7 +119,7 @@ export class AxiosDeleteAction extends AxiosAction {
     headers: Map<string, string>;
     start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
         return new ActionObservable(async subscriber => {
-            context.agent.delete<AxiosResponse>(this.url, { params: this.params, headers: this.headers }).then(async response => {
+           this.driver.agent.delete<AxiosResponse>(this.url, { params: this.params, headers: this.headers }).then(async response => {
                 const dom = new JSDOM(response.data);
                 context.domScope = dom.window.document.body;
                 context.response = response;
