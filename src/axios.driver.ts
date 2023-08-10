@@ -1,7 +1,7 @@
-import { Axios } from "axios";
-import { AxiosHttpAgent } from "./agent";
-import { HttpAgentDriver, Injectable } from "./core";
-import { PrxAxiosModule } from "./axios.module";
+import { Axios } from 'axios';
+import { AxiosHttpAgent } from './agent';
+import { HttpAgentDriver, Injectable } from './core';
+import { PrxAxiosModule } from './axios.module';
 
 export class PrxAxiosDriverConfig {
   headers: Record<string, string>;

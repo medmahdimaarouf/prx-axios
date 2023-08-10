@@ -1,5 +1,5 @@
-import { Axios, RawAxiosRequestHeaders } from "axios";
-import { HttpAgent } from "../core";
+import { Axios, RawAxiosRequestHeaders } from 'axios';
+import { HttpAgent } from '../core';
 
 export class AxiosHttpAgent extends HttpAgent {
   agent: Axios;
@@ -9,10 +9,7 @@ export class AxiosHttpAgent extends HttpAgent {
     this.agent = agent;
   }
 
-  get<AxiosResponse>(
-    url: string,
-    options?: { params?: Map<string, string>; headers?: Map<string, string> }
-  ): Promise<AxiosResponse> {
+  get<AxiosResponse>(url: string, options?: { params?: Map<string, string>; headers?: Map<string, string> }): Promise<AxiosResponse> {
     return this.agent.get(
       url,
       options
@@ -82,10 +79,7 @@ export class AxiosHttpAgent extends HttpAgent {
         : undefined
     );
   }
-  delete<AxiosResponse>(
-    url: string,
-    options?: { params?: Map<string, string>; headers?: Map<string, string> }
-  ): Promise<AxiosResponse> {
+  delete<AxiosResponse>(url: string, options?: { params?: Map<string, string>; headers?: Map<string, string> }): Promise<AxiosResponse> {
     return this.agent.delete(
       url,
       options
