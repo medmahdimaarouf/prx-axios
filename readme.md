@@ -1,9 +1,9 @@
 
 <p align="center">
-  <a href="http://proxtractor.com/" target="blank"><img src="http://proxtractor.com/img/logo-small.svg" width="120" alt="Proxtractor Logo" /></a>
+  <a href="http://proxtractor.com/" target="blank"><img src="https://res.cloudinary.com/medmahdimaarouf/image/upload/v1690126172/Proxtractor/prx-logo-dark.svg" width="120" alt="Proxtractor Logo" /></a>
 </p>
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="blank">Node.js</a> framework for building efficient and scalable web services automation applications.</p>
+  <p align="center">A progressive <a href="http://nodejs.org" target="blank">Node.js</a> RPA framework for building efficient and scalable web services automation applications.</p>
 
 ## Description
 
@@ -48,12 +48,14 @@ export class MyPipe extends BaseDataPipe<IDataSchemaNode>{
     // required for task xml template 
     selector:"my-action",
 })
-export class MyAction extends BaseAction<Agent>{
-
+export class MyAction /* implement Action lifecycle like OnInit , OnDestroy , OnSuccess , OnDataRecived .... */{
     @Option({name:string,required:boolean})
 
-    start(context:ActionContext<Agent>):ActionObservable<ActionContext<Agent>>{
+    constructor(){private driver:MyDriver /* other dependecies*/}
+
+    start(context:ActionContext):ActionObservable<ActionContext>{
         return new ActionObservable((async subscriber=>{
+            // this.driver.agent. ...
             await subscriber.next(context);
             subscriber.complete()
         }))
@@ -118,10 +120,11 @@ src
     tasks
         main.task.ts
         main.task.xml
-    robot.xml
-    main.ts
+    modules
+        app.module.ts
+main.ts
 .gitingore
-proxtractor.json    
+.env    
 package.json  
 tsconig.json  
 readme.md
@@ -134,10 +137,10 @@ readme.md
     declarations:[],
     imports:[],
     exports:[],
-    // driver usage in this module
-    driver:MyDriver
+    // providers in this module
+    providers:[]
 })
-export class MyModule implements RouteModule,ChildModule{
+export class MyModule {
     
 }
 ```
@@ -156,9 +159,11 @@ Task Option Multi-selection value options ( example : button type in click puppe
 - ✔ make modules scope hirarchy .
 - ✔ make concret task script hirarchy ( this should be as a runner inputs) .
 - ✔ make module scope strategy.
-- ✕ make Module provider strategy .
-- ✕ make proxtractor engine .
+- ✔ make Module provider strategy 
 - ✕ make proxtractor router module .
-- ✕ make proxtractor project REST service.
-- ✕ Dependency injection stack
+    - make project descriptor api
+    - make project tasks remote api
+    - make data api .
+- ✔ Dependency injection stack
+- ✕ make compiler cli
 
