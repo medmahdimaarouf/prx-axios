@@ -51,7 +51,7 @@ export class MyPipe extends BaseDataPipe<IDataSchemaNode>{
 export class MyAction /* implement Action lifecycle like OnInit , OnDestroy , OnSuccess , OnDataRecived .... */{
     @Option({name:string,required:boolean})
 
-    constructor(){private driver:MyDriver /* other dependecies*/}
+    constructor(private driver:MyDriver){ /*  dependecies injection */}
 
     start(context:ActionContext):ActionObservable<ActionContext>{
         return new ActionObservable((async subscriber=>{
@@ -144,5 +144,3 @@ export class MyModule {
     
 }
 ```
-
-
