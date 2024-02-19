@@ -1,41 +1,10 @@
-import { AxiosAction, AxiosDeleteAction, AxiosGetAction, AxiosPostAction, AxiosPutAction } from './actions';
-import { AxiosHttpAgent } from './agent';
-import { ModuleWithProvider, PrxModule } from './core';
-import { PrxAxiosDriver, PrxAxiosDriverConfig } from './axios.driver';
+import { PrxModule } from "@proxtractor/common";
+import { AxiosDeleteAction, AxiosGetAction, AxiosPostAction, AxiosPutAction } from "./actions";
+import { AxiosHttpAgent } from "./axios.agent";
 
 @PrxModule({
-  decalration: [AxiosGetAction, AxiosPutAction, AxiosPostAction, AxiosDeleteAction, AxiosAction],
-  imports: [],
-  exports: [AxiosGetAction, AxiosPutAction, AxiosPostAction, AxiosDeleteAction, AxiosAction],
-  providers: [
-    {
-      provider: PrxAxiosDriverConfig,
-    },
-    PrxAxiosDriver,
-  ],
+  decalration: [AxiosGetAction, AxiosPutAction, AxiosPostAction, AxiosDeleteAction],
+  exports: [AxiosGetAction, AxiosPutAction, AxiosPostAction, AxiosDeleteAction],
+  providers: [AxiosHttpAgent],
 })
-export class PrxAxiosModule {
-  static forRoot(config: PrxAxiosDriverConfig): ModuleWithProvider<PrxAxiosModule> {
-    return {
-      module: PrxAxiosModule,
-      providers: [
-        {
-          provider: PrxAxiosDriverConfig,
-          useValue: config,
-        },
-      ],
-    };
-  }
-
-  static forChild(config: PrxAxiosDriverConfig): ModuleWithProvider<PrxAxiosModule> {
-    return {
-      module: PrxAxiosModule,
-      providers: [
-        {
-          provider: PrxAxiosDriverConfig,
-          useValue: config,
-        },
-      ],
-    };
-  }
-}
+export class PrxAxiosModule {}
