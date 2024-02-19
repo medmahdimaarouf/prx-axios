@@ -51,7 +51,7 @@ export class MyPipe extends BaseDataPipe<IDataSchemaNode>{
 export class MyAction /* implement Action lifecycle like OnInit , OnDestroy , OnSuccess , OnDataRecived .... */{
     @Option({name:string,required:boolean})
 
-    constructor(){private driver:MyDriver /* other dependecies*/}
+    constructor(private driver:MyDriver){ /*  dependecies injection */}
 
     start(context:ActionContext):ActionObservable<ActionContext>{
         return new ActionObservable((async subscriber=>{
@@ -144,26 +144,3 @@ export class MyModule {
     
 }
 ```
-# Features 
-
-Task Option Multi-selection value options ( example : button type in click puppeteer action .)
-
-- ✔ Make action loader ( task template stack => make your own xml parser).
-- ✔ Make task loader.
-- ✔ make task xml parser.
-- ✔ make a framwork logger ( log events => server logs + stdout logger => system logs) .
-- ✔ make driver resolver .
-    - ✔ make agent resolver.
-    - ✔ make driver common tasks/pipes resolver.    
-- ✕ make data schema resolver .
-- ✔ make modules scope hirarchy .
-- ✔ make concret task script hirarchy ( this should be as a runner inputs) .
-- ✔ make module scope strategy.
-- ✔ make Module provider strategy 
-- ✕ make proxtractor router module .
-    - make project descriptor api
-    - make project tasks remote api
-    - make data api .
-- ✔ Dependency injection stack
-- ✕ make compiler cli
-
