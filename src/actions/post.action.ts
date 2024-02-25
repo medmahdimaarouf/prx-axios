@@ -15,14 +15,12 @@ export class AxiosPostAction extends AxiosAction<AxiosActionContext> {
   @Option({ name: "headers" })
   headers: Map<string, string>;
 
-  start(context: AxiosActionContext): ActionObservable<ActionContext> {
+  start(context: ActionContext): ActionObservable<AxiosActionContext> {
     return new ActionObservable(async (subscriber) => {
       this.agent
         .post<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body })
         .then(async (response) => {
-          context.response = response;
-          await subscriber.next(context);
-          await subscriber.complete(context);
+          await subscriber.complete(new AxiosActionContext(context, response));
         })
         .catch((e) => subscriber.error(e));
     });
