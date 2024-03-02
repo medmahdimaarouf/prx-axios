@@ -51,7 +51,7 @@ export class MyPipe extends BaseDataPipe<IDataSchemaNode>{
 export class MyAction /* implement Action lifecycle like OnInit , OnDestroy , OnSuccess , OnDataRecived .... */{
     @Option({name:string,required:boolean})
 
-    constructor(private driver:MyDriver){ /*  dependecies injection */}
+    constructor(){private driver:MyDriver /* other dependecies*/}
 
     start(context:ActionContext):ActionObservable<ActionContext>{
         return new ActionObservable((async subscriber=>{
@@ -64,6 +64,20 @@ export class MyAction /* implement Action lifecycle like OnInit , OnDestroy , On
 ```
 NB : - Action can have pipe class as a injected dependency 
      - Action should have driver agent type generic type.
+
+```
+@PrxInjectable({
+    // Injectable params coming soon
+})
+export class ChromiumAgent{
+    // configuration values injected from PrxConfigService for environment variables
+    @Config({name:string,required:boolean})
+
+    constructor(){}
+
+}
+```
+
 
 ## Task example should be
 ```
@@ -144,3 +158,8 @@ export class MyModule {
     
 }
 ```
+# Features 
+
+Task Option Multi-selection value options ( example : button type in click puppeteer action .)
+
+
