@@ -17,7 +17,7 @@ export class AxiosPatchAction extends AxiosAction<AxiosActionContext> {
 
   start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
     return new ActionObservable(async (subscriber) => {
-      this.agent
+      await this.agent
         .patch<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body })
         .then(async (response) => {
           await subscriber.next(new AxiosActionContext(context, response));

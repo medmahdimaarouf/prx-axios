@@ -1,4 +1,4 @@
-import { TaskContext, ActionObservable, Option, PrxAction } from "@proxtractor/common";
+import { ActionObservable, Option, PrxAction } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
 import { AxiosAction, AxiosActionContext } from "src/interfaces";
 
@@ -15,7 +15,7 @@ export class AxiosGetAction extends AxiosAction<AxiosActionContext> {
 
   start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
     return new ActionObservable(async (subscriber) => {
-      this.agent
+     await this.agent
         .get<AxiosResponse>(this.url, { params: this.params, headers: this.headers })
         .then(async (response) => {
           await subscriber.next(new AxiosActionContext(context, response));
