@@ -1,7 +1,7 @@
-import { Action, ActionContext } from "@proxtractor/common";
+import { Action, TaskContext } from "@proxtractor/common";
 import { AxiosHttpAgent } from "src/axios.agent";
 
-export abstract class AxiosAction<C extends ActionContext> extends Action {
+export abstract class AxiosAction<C extends TaskContext> extends Action {
   constructor(protected agent: AxiosHttpAgent) {
     super();
   }

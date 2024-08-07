@@ -1,4 +1,4 @@
-import { ActionContext, ActionObservable, Option, PrxAction } from "@proxtractor/common";
+import { TaskContext, ActionObservable, Option, PrxAction } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
 import { AxiosAction, AxiosActionContext } from "src/interfaces";
 
@@ -13,12 +13,12 @@ export class AxiosDeleteAction extends AxiosAction<AxiosActionContext> {
   @Option({ name: "headers" })
   headers: Map<string, string>;
 
-  start(context: ActionContext): ActionObservable<AxiosActionContext> {
+  start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
     return new ActionObservable(async (subscriber) => {
-      this.agent
+      await this.agent
         .get<AxiosResponse>(this.url, { params: this.params, headers: this.headers })
         .then(async (response) => {
-          await subscriber.complete(new AxiosActionContext(context, response));
+          await subscriber.next(new AxiosActionContext(context, response));
         })
         .catch((e) => subscriber.error(e));
     });
