@@ -1,4 +1,4 @@
-import { TaskContext, ActionObservable, Option, PrxAction } from "@proxtractor/common";
+import { ActionObservable, Option, PrxAction } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
 import { AxiosAction, AxiosActionContext } from "src/interfaces";
 
@@ -6,7 +6,7 @@ import { AxiosAction, AxiosActionContext } from "src/interfaces";
   selector: "axios-delete",
 })
 export class AxiosDeleteAction extends AxiosAction<AxiosActionContext> {
-  @Option({ name: "url" })
+  @Option({ name: "url", required: true })
   url: string;
   @Option({ name: "params" })
   params: Map<string, string>;

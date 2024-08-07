@@ -1,4 +1,4 @@
-import { TaskContext, ActionObservable, Option, PrxAction } from "@proxtractor/common";
+import { ActionObservable, Option, PrxAction } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
 import { AxiosAction, AxiosActionContext } from "src/interfaces";
 
@@ -6,10 +6,10 @@ import { AxiosAction, AxiosActionContext } from "src/interfaces";
   selector: "axios-post",
 })
 export class AxiosPostAction extends AxiosAction<AxiosActionContext> {
-  @Option({ name: "url" })
+  @Option({ name: "url", required: true })
   url: string;
-  @Option({ name: "body" })
-  body: Object;
+  @Option({ name: "body", required: true })
+  body: Object = {};
   @Option({ name: "params" })
   params: Map<string, string>;
   @Option({ name: "headers" })

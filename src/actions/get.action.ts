@@ -6,7 +6,7 @@ import { AxiosAction, AxiosActionContext } from "src/interfaces";
   selector: "axios-get",
 })
 export class AxiosGetAction extends AxiosAction<AxiosActionContext> {
-  @Option({ name: "url" })
+  @Option({ name: "url", required: true })
   url: string;
   @Option({ name: "params" })
   params: Map<string, string>;
@@ -15,7 +15,7 @@ export class AxiosGetAction extends AxiosAction<AxiosActionContext> {
 
   start(context: AxiosActionContext): ActionObservable<AxiosActionContext> {
     return new ActionObservable(async (subscriber) => {
-     await this.agent
+      await this.agent
         .get<AxiosResponse>(this.url, { params: this.params, headers: this.headers })
         .then(async (response) => {
           await subscriber.next(new AxiosActionContext(context, response));
