@@ -3,7 +3,7 @@ import { AxiosResponse } from "axios";
 import { DOMWindow } from "jsdom";
 import { JSDOM } from "jsdom";
 
-export class AxiosActionContext extends TaskContext {
+export class AxiosResponseTaskContext extends TaskContext {
   private response: AxiosResponse;
 
   get statusText(): string {
@@ -25,6 +25,7 @@ export class AxiosActionContext extends TaskContext {
   constructor(parent: TaskContext, response: AxiosResponse) {
     super(parent);
     this.response = response;
+    this.data.set("response", response);
   }
 
   public parseDOMWindowResponse(): DOMWindow | undefined {

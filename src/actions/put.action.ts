@@ -1,11 +1,11 @@
 import { ActionObservable, Option, PrxAction, TaskContext } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
-import { AxiosAction, AxiosActionContext } from "src/interfaces";
+import { AxiosAction, AxiosResponseTaskContext } from "../interfaces";
 
 @PrxAction({
   selector: "axios-put",
 })
-export class AxiosPutAction extends AxiosAction<AxiosActionContext> {
+export class AxiosPutAction extends AxiosAction<AxiosResponseTaskContext> {
   @Option({ name: "url", required: true })
   url: string;
   @Option({ name: "body", required: true })
@@ -15,12 +15,12 @@ export class AxiosPutAction extends AxiosAction<AxiosActionContext> {
   @Option({ name: "headers" })
   headers: Map<string, string>;
 
-  start(context: TaskContext): ActionObservable<AxiosActionContext> {
+  start(context: TaskContext): ActionObservable<AxiosResponseTaskContext> {
     return new ActionObservable(async (subscriber) => {
       await this.agent
         .put<AxiosResponse>(this.url, { params: this.params, headers: this.headers, body: this.body })
         .then(async (response) => {
-          await subscriber.next(new AxiosActionContext(context, response));
+          await subscriber.next(new AxiosResponseTaskContext(context, response));
         })
         .catch((e) => subscriber.error(e));
     });
