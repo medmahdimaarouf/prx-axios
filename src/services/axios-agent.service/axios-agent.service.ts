@@ -1,12 +1,12 @@
-import { PrxInjectable } from "@proxtractor/common";
+import { Inject, PrxInjectable } from "@proxtractor/common";
 import { Axios, AxiosRequestConfig, RawAxiosRequestHeaders } from "axios";
 
 @PrxInjectable()
-export class AxiosHttpAgent {
+export class AxiosHttpAgentService {
   agent: Axios;
 
-  constructor(options?: AxiosRequestConfig) {
-    this.agent = new Axios(options);
+  constructor(@Inject('request-config',{optional:true}) options?: AxiosRequestConfig) {
+    this.agent = new Axios(options || {});
   }
 
   get<AxiosResponse>(url: string, options?: { params?: Map<string, string>; headers?: Map<string, string> }): Promise<AxiosResponse> {

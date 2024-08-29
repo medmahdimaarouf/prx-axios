@@ -11,26 +11,29 @@
   "files": [
     "/dist"
   ],
-  "type": "module",
   "scripts": {
     "tsc": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.json",
     "build:watch": "tsc -p tsconfig.json --watch",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "link:deps": "npm link @proxtractor/common @proxtractor/testing prx-dom"
   },
   "author": "ProXtractor LCC",
   "license": "ISC",
   "dependencies": {
-    "@proxtractor/common":"file:@proxtractor/common/dist",
+    "@proxtractor/common": "file:@proxtractor/common/dist",
+    "@proxtractor/testing": "file:@proxtractor/testing/dist",
     "axios": "^1.2.1",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.13.2",
     "jsdom": "^21.1.1",
+    "prx-dom": "file:prx-dom/dist",
     "reflect-metadata": "^0.1.13",
     "rxjs": "^7.2.0"
   },
   "devDependencies": {
     "@types/axios": "^0.14.0",
+    "@types/jest": "^29.5.12",
     "@types/jsdom": "^21.1.1",
     "@types/node": "^16.0.0",
     "@typescript-eslint/eslint-plugin": "^5.0.0",

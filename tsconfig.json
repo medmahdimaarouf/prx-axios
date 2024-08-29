@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
     "module": "commonjs",
+    "target": "es6",
     "declaration": true,
     "removeComments": true,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "allowSyntheticDefaultImports": true,
-    "target": "es2017",
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": "./",
@@ -15,10 +15,17 @@
     "strictNullChecks": true,
     "noImplicitAny": false,
     "strictBindCallApply": false,
-    "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "typeRoots": ["node_modules/@types"],
+    "types": ["jest"],
     "paths": {
-      "@proxtractor/common":["node_modules/@proxtractor/common/dist"]
+      "@proxtractor/common":["node_modules/@proxtractor/common/dist"],
+      "@proxtractor/testing":["node_modules/@proxtractor/testing/dist"],
+      "prx-dom":["node_modules/prx-dom/dist"]
     }
-  }
+  },
+  "include": ["src/**/*.ts", "test/**/*.ts"]
 }

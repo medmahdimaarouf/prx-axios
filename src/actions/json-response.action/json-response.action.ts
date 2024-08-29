@@ -1,9 +1,14 @@
 import { ActionObservable, PrxAction, TaskContext } from "@proxtractor/common";
-import { AxiosAction, AxiosJSONTaskContext, AxiosResponseTaskContext } from "../interfaces";
+import { AxiosJSONTaskContext, AxiosResponseTaskContext } from "../../contexts";
+import { AxiosAction } from "../../interfaces";
+import { AxiosHttpAgentService } from "../../services/axios-agent.service/axios-agent.service";
 @PrxAction({
   selector: "axios-json-response",
 })
 export class AxiosJSONResponseAction extends AxiosAction<AxiosResponseTaskContext> {
+  constructor(protected agent: AxiosHttpAgentService) {
+    super(agent);
+  }
   start(context: AxiosResponseTaskContext): ActionObservable<TaskContext> {
     return new ActionObservable(async (subscriber) => {
       const json = context.parseJSONResponse();

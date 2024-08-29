@@ -1,18 +1,22 @@
 import { ActionObservable, Option, PrxAction, TaskContext } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
-import { AxiosAction, AxiosResponseTaskContext } from "../interfaces";
+import { AxiosResponseTaskContext } from "../../contexts";
+import { AxiosAction } from "../../interfaces";
+import { AxiosHttpAgentService } from "../../services/axios-agent.service/axios-agent.service";
 
 @PrxAction({
   selector: "axios-get",
 })
 export class AxiosGetAction extends AxiosAction<AxiosResponseTaskContext> {
   @Option({ name: "url", required: true })
-  url: string;
+  url: string= '';
   @Option({ name: "params" })
-  params: Map<string, string>;
+  params: Map<string, string> = new Map();
   @Option({ name: "headers" })
-  headers: Map<string, string>;
-
+  headers: Map<string, string> = new Map();
+  constructor(protected agent: AxiosHttpAgentService) {
+    super(agent)
+  }
   start(context: TaskContext): ActionObservable<AxiosResponseTaskContext> {
     return new ActionObservable(async (subscriber) => {
       await this.agent

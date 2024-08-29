@@ -25,7 +25,6 @@ export class AxiosResponseTaskContext extends TaskContext {
   constructor(parent: TaskContext, response: AxiosResponse) {
     super(parent);
     this.response = response;
-    this.data.set("response", response);
   }
 
   public parseDOMWindowResponse(): DOMWindow | undefined {
