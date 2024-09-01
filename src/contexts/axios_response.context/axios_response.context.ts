@@ -19,7 +19,7 @@ export class AxiosResponseTaskContext extends TaskContext {
   }
 
   public get isEmptyResponse(): boolean {
-    return !!this.response.data || this.getPlainTextResponse().length == 0;
+    return !this.response.data || this.getPlainTextResponse().length == 0;
   }
 
   constructor(parent: TaskContext, response: AxiosResponse) {
