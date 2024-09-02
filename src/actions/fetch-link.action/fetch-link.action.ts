@@ -1,8 +1,8 @@
-import { Action, ActionObservable, TaskContext, Option, PrxAction } from "@proxtractor/common";
+import { Action, ActionObservable, Option, PrxAction } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
 import { DomElementTaskContext } from "prx-dom";
-import { AxiosDOMTaskContext, AxiosResponseTaskContext } from "src/contexts";
-import { AxiosHttpAgentService } from "src/services";
+import { AxiosDOMTaskContext, AxiosResponseTaskContext } from "../../contexts";
+import { AxiosHttpAgentService } from "../../services";
 
 @PrxAction({
     selector: 'axios-fetch-link'
