@@ -4,6 +4,7 @@ import { DOMWindow } from "jsdom";
 import { JSDOM } from "jsdom";
 
 export class AxiosResponseTaskContext extends TaskContext {
+
   private response: AxiosResponse;
 
   get statusText(): string {
@@ -41,5 +42,9 @@ export class AxiosResponseTaskContext extends TaskContext {
 
   public getPlainTextResponse(): string {
     return new String(this.response.data || "").valueOf();
+  }
+
+  clone(other?: AxiosResponseTaskContext): AxiosResponseTaskContext {
+    throw new AxiosResponseTaskContext(this.parent!, this.response);
   }
 }

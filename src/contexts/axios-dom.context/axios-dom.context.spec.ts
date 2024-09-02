@@ -3,7 +3,7 @@ import { AxiosRequestHeaders, AxiosResponse } from "axios";
 import { AxiosDOMTaskContext } from "./axios-dom.context";
 
 describe("AxiosDOMTaskContext", () => {
-  const parentContext: TaskContext = new TaskContext();
+  const parentContext: TaskContext = new AxiosDOMTaskContext({} as TaskContext, document);
   const axiosResponse: AxiosResponse<any, any> = {
     data: {},
     status: 200,
