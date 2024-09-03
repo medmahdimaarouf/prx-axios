@@ -1,7 +1,7 @@
 import { Action, ActionObservable, Option, PrxAction } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
-import { DomElementTaskContext } from "prx-dom";
-import { AxiosDOMTaskContext, AxiosResponseTaskContext } from "../../contexts";
+import { DomElementTaskContext, DOMTaskContext } from "prx-dom";
+import {  AxiosResponseTaskContext } from "../../contexts";
 import { AxiosHttpAgentService } from "../../services";
 
 @PrxAction({
@@ -19,9 +19,9 @@ export class FetchLinkAction extends Action {
     constructor(private agent: AxiosHttpAgentService) {
         super();
     }
-    start(context: AxiosDOMTaskContext | DomElementTaskContext): ActionObservable<AxiosResponseTaskContext> {
+    start(context: DOMTaskContext | DomElementTaskContext): ActionObservable<AxiosResponseTaskContext> {
         return new ActionObservable(async subscriber => {
-            const parentElement: Element = context instanceof AxiosDOMTaskContext ? context.document.body : context.node;
+            const parentElement: Element = context instanceof DOMTaskContext ? context.document.body : context.node;
             const linkElement: Element | undefined = parentElement.querySelectorAll(this.cssSelector).item(0);
             if (!linkElement) subscriber.error(new Error(`No link element found with CSS selector '${this.cssSelector}'`));
             else {

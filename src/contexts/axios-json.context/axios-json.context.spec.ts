@@ -1,10 +1,10 @@
 import { TaskContext } from "@proxtractor/common";
 import { AxiosRequestHeaders, AxiosResponse } from "axios";
 import { AxiosJSONTaskContext } from "./axios-json.context";
-import { AxiosDOMTaskContext } from "../axios-dom.context/axios-dom.context";
+import { DOMTaskContext } from "prx-dom";
 
 describe("AxiosJSONTaskContext", () => {
-  const parentContext: TaskContext = new AxiosDOMTaskContext({} as TaskContext, document);
+  const parentContext: TaskContext = new DOMTaskContext({} as TaskContext, document);
   const axiosResponse: AxiosResponse<any, any> = {
     data: {},
     status: 200,
