@@ -9,7 +9,7 @@ import { FetchLinkAction } from "./actions/fetch-link.action/fetch-link.action";
 @PrxModule({
   decalration: [AxiosGetAction, AxiosPutAction, AxiosPostAction, AxiosDeleteAction, AxiosDomResponseAction, FetchLinkAction, AxiosJSONResponseAction],
   imports: [CommonModule, PrxDomModule],
-  exports: [AxiosGetAction, AxiosPutAction, AxiosPostAction, AxiosDeleteAction, AxiosDomResponseAction, AxiosJSONResponseAction],
+  exports: [AxiosGetAction, AxiosPutAction, AxiosPostAction, AxiosDeleteAction, AxiosDomResponseAction,FetchLinkAction, AxiosJSONResponseAction],
   providers: [AxiosHttpAgentService],
 })
 export class PrxAxiosModule { }
