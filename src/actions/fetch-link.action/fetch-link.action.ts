@@ -1,13 +1,14 @@
 import { Action, ActionObservable, Option, PrxAction } from "@proxtractor/common";
 import { AxiosResponse } from "axios";
 import { DomElementTaskContext, DOMTaskContext } from "prx-dom";
-import {  AxiosResponseTaskContext } from "../../contexts";
+import { AxiosResponseTaskContext } from "../../contexts";
 import { AxiosHttpAgentService } from "../../services";
+import { AxiosAction } from "../../interfaces";
 
 @PrxAction({
     selector: 'axios-fetch-link'
 })
-export class FetchLinkAction extends Action {
+export class FetchLinkAction extends AxiosAction<DOMTaskContext> {
     @Option({ name: 'css-selector', required: false })
     cssSelector: string = 'a';
     @Option({ name: 'base-url', required: false })
@@ -16,8 +17,8 @@ export class FetchLinkAction extends Action {
     params: Map<string, string> = new Map();
     @Option({ name: "headers", required: false })
     headers: Map<string, string> = new Map();
-    constructor(private agent: AxiosHttpAgentService) {
-        super();
+    constructor(public agent: AxiosHttpAgentService) {
+        super(agent);
     }
     start(context: DOMTaskContext | DomElementTaskContext): ActionObservable<AxiosResponseTaskContext> {
         return new ActionObservable(async subscriber => {
