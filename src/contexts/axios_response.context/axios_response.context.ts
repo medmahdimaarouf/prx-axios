@@ -45,6 +45,6 @@ export class AxiosResponseTaskContext extends TaskContext {
   }
 
   clone(other?: AxiosResponseTaskContext): AxiosResponseTaskContext {
-    throw new AxiosResponseTaskContext(this.parent!, this.response);
+    return new AxiosResponseTaskContext(this.parent!, this.response);
   }
 }
